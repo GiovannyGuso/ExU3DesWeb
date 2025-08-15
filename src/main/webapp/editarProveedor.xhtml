@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://jakarta.ee/xml/ns/jakartaee">
+<h:head>
+    <title>Editar Proveedor</title>
+    <meta charset="UTF-8" />
+    <style>
+        body{font-family:system-ui,Segoe UI,Arial;margin:24px}
+        .card{border:1px solid #e5e5e5;padding:16px;border-radius:10px;margin-bottom:24px}
+        .row{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:center}
+        .btn{padding:8px 14px;border:0;border-radius:8px;cursor:pointer}
+        .btn-primary{background:#0d6efd;color:#fff}
+        .btn-secondary{background:#6c757d;color:#fff}
+    </style>
+</h:head>
+<h:body>
+    <h1>Editar Proveedor</h1>
+    <h:messages globalOnly="true"/>
+
+    <div class="card">
+        <h:form id="formEditar">
+            <div class="row">
+                <h:outputLabel for="id" value="ID"/>
+                <h:inputText id="id" value="#{proveedorBean.proveedor.id}" readonly="true"/>
+
+                <h:outputLabel for="ruc" value="RUC"/>
+                <h:inputText id="ruc" value="#{proveedorBean.proveedor.ruc}" maxlength="13" required="true"/>
+
+                <h:outputLabel for="razon" value="Razón social"/>
+                <h:inputText id="razon" value="#{proveedorBean.proveedor.razonSocial}" required="true" maxlength="120"/>
+
+                <h:outputLabel for="email" value="Email"/>
+                <h:inputText id="email" value="#{proveedorBean.proveedor.email}" required="true" maxlength="120"/>
+
+                <h:outputLabel for="dir" value="Dirección"/>
+                <h:inputText id="dir" value="#{proveedorBean.proveedor.direccion}" required="true" maxlength="200"/>
+            </div>
+            <br/>
+            <h:commandButton value="Actualizar" styleClass="btn btn-primary"
+                             action="#{proveedorBean.actualizar}"/>
+            &nbsp;
+            <h:link value="Cancelar" outcome="gestionProveedores.xhtml" styleClass="btn btn-secondary"/>
+        </h:form>
+    </div>
+</h:body>
+</html>

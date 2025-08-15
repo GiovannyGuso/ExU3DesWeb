@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://jakarta.ee/xml/ns/jakartaee"
+      xmlns:f="http://jakarta.ee/xml/ns/jakartaee">
+<h:head>
+    <title>Gestión de Proveedores</title>
+    <meta charset="UTF-8" />
+    <style>
+        body{font-family:system-ui,Segoe UI,Arial;margin:24px}
+        table{border-collapse:collapse;width:100%}
+        th,td{border:1px solid #ddd;padding:8px}
+        th{background:#f2f2f2;text-align:left}
+        .card{border:1px solid #e5e5e5;padding:16px;border-radius:10px;margin-bottom:24px}
+        .row{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:center}
+        .btn{padding:8px 14px;border:0;border-radius:8px;cursor:pointer}
+        .btn-primary{background:#0d6efd;color:#fff}
+        .btn-danger{background:#dc3545;color:#fff}
+        .btn-link{background:transparent;color:#0d6efd;text-decoration:underline;padding:0;border-radius:0}
+    </style>
+</h:head>
+<h:body>
+    <h1>Gestión de Proveedores</h1>
+
+    <h:messages globalOnly="true"/>
+
+    <!-- Formulario de alta -->
+    <div class="card">
+        <h2>Nuevo proveedor</h2>
+        <h:form id="formCrear">
+            <div class="row">
+                <h:outputLabel for="ruc" value="RUC (13 dígitos)"/>
+                <h:inputText id="ruc" value="#{proveedorBean.proveedor.ruc}"
+                             maxlength="13" required="true"/>
+
+                <h:outputLabel for="razon" value="Razón social"/>
+                <h:inputText id="razon" value="#{proveedorBean.proveedor.razonSocial}"
+                             required="true" maxlength="120"/>
+
+                <h:outputLabel for="email" value="Email"/>
+                <h:inputText id="email" value="#{proveedorBean.proveedor.email}"
+                             required="true" maxlength="120"/>
+
+                <h:outputLabel for="dir" value="Dirección"/>
+                <h:inputText id="dir" value="#{proveedorBean.proveedor.direccion}"
+                             required="true" maxlength="200"/>
+            </div>
+            <br/>
+            <h:commandButton value="Guardar" styleClass="btn btn-primary"
+                             action="#{proveedorBean.guardar}"/>
+        </h:form>
+    </div>
+
+    <!-- Tabla -->
+    <div class="card">
+        <h2>Lista de proveedores</h2>
+        <h:form id="formTabla">
+            <h:dataTable value="#{proveedorBean.lista}" var="p">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    <h:outputText value="#{p.id}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">RUC</f:facet>
+                    <h:outputText value="#{p.ruc}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Razón Social</f:facet>
+                    <h:outputText value="#{p.razonSocial}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Email</f:facet>
+                    <h:outputText value="#{p.email}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Dirección</f:facet>
+                    <h:outputText value="#{p.direccion}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Acciones</f:facet>
+                    <h:commandLink value="Editar"
+                                   styleClass="btn-link"
+                                   action="#{proveedorBean.editar(p.id)}"/>
+                    &nbsp;|&nbsp;
+                    <h:commandLink value="Eliminar"
+                                   styleClass="btn-link"
+                                   onclick="return confirm('¿Eliminar este proveedor?');"
+                                   action="#{proveedorBean.eliminar(p.id)}"/>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </div>
+</h:body>
+</html>
